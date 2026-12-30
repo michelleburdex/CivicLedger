@@ -1,0 +1,85 @@
+[
+ {
+  "title": "Office of Independent Review and Oversight of Public Safety (Independent Police Monitor)",
+  "description": "Proposed city ordinance to establish an independent office to review public safety operations and investigations. Co-authored by Councilors Vanessa Hall-Harper and Lori Decter Wright. Five council votes are needed to send it to the mayor.",
+  "category": "Public Safety",
+  "status": "Failed",
+  "author_ids": [
+   "6abde388313b21f6cf64adb3",
+   "6abde388313b21f6cf64adb9"
+  ],
+  "timeline": [
+   {
+    "date": "2026-09-16",
+    "event": "Ordinance presented to the City Council.",
+    "source_url": "https://tulsaflyer.org/2026/09/16/government/post/tulsa-city-council-considers-public-safety-oversight-office/"
+   },
+   {
+    "date": "2026-09-24",
+    "event": "Committee hears 10 public speakers (7 for, 3 against); council votes unanimously to continue item to Oct. 14.",
+    "source_url": "https://www.kosu.org/local-news/2026-09-24/divided-tulsa-council-punts-on-decision-for-independent-police-monitor"
+   },
+   {
+    "date": "2026-10-14",
+    "event": "Council voted 4-4-1 on the ordinance. Without a majority the proposal failed. Voting against: Gilbert, Bengel, Lakin, Bush.",
+    "source_url": "https://tulsaflyer.org/2026/10/14/government/post/tulsa-kills-police-monitor-proposal/"
+   },
+   {
+    "date": "2026-12-16",
+    "event": "First meeting of the new Public Safety Committee and its Public Safety Working Group, proposed by Councilor Karen Gilbert after the oversight office failed. The committee receives monthly reports from police, fire, municipal court, animal services and emergency management, and the working group drafts policy for it.",
+    "source_url": "https://tulsaflyer.org/2026/12/15/government/post/tulsa-launches-new-public-safety-committee/"
+   }
+  ],
+  "positions": [
+   {
+    "official_id": "6abde388313b21f6cf64adb3",
+    "position": "Support",
+    "note": "Co-author"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb9",
+    "position": "Support",
+    "note": "Co-author"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb6",
+    "position": "Leaning Support",
+    "note": "Said city should act proactively on concerning trends"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb5",
+    "position": "Undecided",
+    "note": "Concerned the issue keeps getting delayed"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb4",
+    "position": "Undecided",
+    "note": "Not opposed; wants police chief to propose a plan first"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb7",
+    "position": "Oppose",
+    "note": "Supports citizen advisory board, not independent oversight"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adb8",
+    "position": "Oppose",
+    "note": "Has always opposed this kind of oversight"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adba",
+    "position": "Absent",
+    "note": "Absent Sept. 24 (delayed flight)"
+   },
+   {
+    "official_id": "6abde388313b21f6cf64adbb",
+    "position": "Absent",
+    "note": "Absent Sept. 24 (delayed flight)"
+   }
+  ],
+  "votes_needed": 5.0,
+  "source_url": "https://www.kosu.org/local-news/2026-09-24/divided-tulsa-council-punts-on-decision-for-independent-police-monitor",
+  "last_verified": "2026-12-28",
+  "id": "6abde8e38ffa6316c78a46d2"
+ }
+]

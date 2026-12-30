@@ -1,0 +1,52 @@
+[
+ {
+  "committee_name": "Public Safety Task Force",
+  "role": "Chair",
+  "official_id": "6abde388313b21f6cf64adb7",
+  "description": "Led the task force that created Tulsa's first Public Safety Tax ballot initiative (160 officers, 65 firefighters).",
+  "body": "Tulsa City Council",
+  "source_url": "https://www.tulsacouncil.org/district-5",
+  "last_verified": "2026-10-01",
+  "id": "6abde9886e48dc3b002d92da"
+ },
+ {
+  "committee_name": "District 1 Housing and Policy Committee",
+  "role": "Member",
+  "official_id": "6abde388313b21f6cf64adb3",
+  "description": "Community committee she helped create.",
+  "body": "Board / Commission",
+  "source_url": "https://www.tulsacouncil.org/district-1",
+  "last_verified": "2026-10-01",
+  "id": "6abde9886e48dc3b002d92d9"
+ },
+ {
+  "committee_name": "Historic Greenwood District Main Street Board",
+  "role": "Member",
+  "official_id": "6abde388313b21f6cf64adb3",
+  "body": "Board / Commission",
+  "source_url": "https://www.tulsacouncil.org/district-1",
+  "last_verified": "2026-10-01",
+  "id": "6abde9886e48dc3b002d92d8"
+ },
+ {
+  "end_date": "2016-12-31",
+  "committee_name": "City of Tulsa Sales Tax Overview Committee",
+  "role": "Member",
+  "official_id": "6abde388313b21f6cf64adb3",
+  "body": "Board / Commission",
+  "source_url": "https://www.tulsacouncil.org/district-1",
+  "last_verified": "2026-10-01",
+  "start_date": "2014-01-01",
+  "id": "6abde9886e48dc3b002d92d7"
+ },
+ {
+  "committee_name": "Tulsa City Council (Full Council)",
+  "role": "Chair",
+  "official_id": "6abde388313b21f6cf64adb7",
+  "description": "Council Chair presiding over FY2027 budget adoption.",
+  "body": "Tulsa City Council",
+  "source_url": "https://www.tulsacouncil.org/post/council-approves-fiscal-year-2027-tulsa-budget",
+  "last_verified": "2026-10-01",
+  "id": "6abde8e4aea7661e1f37615a"
+ }
+]

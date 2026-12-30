@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civic Ledger Tulsa</title>
+<meta name="description" content="An independent, nonpartisan, source-linked record of what Tulsa-area elected officials promised, how they voted, and where the money went.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="pilot" id="pilot">
+  <p><b>Pilot testing:</b> Civic Ledger Tulsa is still being tested. Records are being checked against their sources and coverage is incomplete.</p>
+  <button type="button" aria-label="Close notice" onclick="this.parentNode.remove()">&times;</button>
+</div>
+<header class="site">
+  <div class="wrap head">
+    <a class="brand" href="#/">
+      <img src="assets/icon.svg" alt="" width="36" height="36">
+      <span><small>Accountability tracker</small>Civic Ledger Tulsa</span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="toggleNav(this)">Menu</button>
+  </div>
+  <nav class="wrap" id="nav" aria-label="Main">
+    <a href="#/">Tracker</a>
+    <a href="#/directory">Directory</a>
+    <a href="#/record">Votes and actions</a>
+    <a href="#/meetings">Meetings</a>
+    <a href="#/oversight">Oversight</a>
+    <a href="#/about">About</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="wrap loading">Loading the record…</p></main>
+<footer class="site">
+  <div class="wrap">
+    <p>Civic Ledger Tulsa is an independent, nonpartisan civic education resource. It is not owned, operated, sponsored or endorsed by any government agency, candidate or campaign.</p>
+    <p>Every entry links to its source. Records marked <span class="tag warn">Needs verification</span> are shown but not counted.</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
