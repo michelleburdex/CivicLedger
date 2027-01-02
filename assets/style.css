@@ -85,6 +85,10 @@ table.list th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color
 .timeline li:before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
 .prose{max-width:760px}
 .prose p{margin:0 0 14px}
+.points{margin:0 0 14px;padding-left:22px}
+.points li{margin:0 0 8px}
+.points.ok li::marker{color:var(--green)}
+.points.bad li::marker{color:var(--red)}
 .empty{color:var(--muted);font-style:italic}
 footer.site{background:#fff;border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13.5px;color:var(--muted)}
 footer.site p{margin:0 0 6px;max-width:820px}

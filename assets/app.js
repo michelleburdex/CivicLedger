@@ -228,7 +228,7 @@ function pageMeetings() {
     <td class="hide-sm">${[m.source_url && `<a href="${esc(m.source_url)}" target="_blank" rel="noopener">Agenda</a>`, m.recording_url && `<a href="${esc(m.recording_url)}" target="_blank" rel="noopener">Recording</a>`].filter(Boolean).join(' · ') || (m.recording_unavailable ? '<span class="note">Not recorded by the City</span>' : '')}</td></tr>`;
   const table = (list) => list.length ? `<table class="list"><thead><tr><th>When</th><th>Meeting</th><th class="hide-sm">Links</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table>` : '<p class="empty">None on file.</p>';
   return `<section class="hero"><div class="wrap"><p class="kicker">Show up. Speak up.</p><h1>Council meetings</h1><p class="lede">Tulsa City Council and committee meetings from the City's published agenda feed, with recordings from the TGOV archive.</p></div></section>
-  <section class="block"><div class="wrap"><h2 class="sec">Coming up</h2><p class="secsub">Times are Tulsa time.</p>${table(up)}
+  <section class="block"><div class="wrap"><h2 class="sec">Coming up</h2><p class="secsub">Times are Tulsa time.${D.sync_status ? ` Last checked against the City's feed ${new Date(D.sync_status.ran_at).toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}.` : ''}</p>${table(up)}
   <h2 class="sec" style="margin-top:36px">Past meetings</h2><p class="secsub">Recordings are linked once the City posts them.</p>${table(past)}</div></section>`;
 }
 
@@ -261,6 +261,51 @@ function pageAbout() {
   </div></section>`;
 }
 
+
+function guideBlock(sec) {
+  const cls = sec.tone === 'do' ? 'ok' : sec.tone === 'dont' ? 'bad' : '';
+  return `<h2 class="sec" style="margin-top:28px">${esc(sec.heading)}</h2>
+    ${(sec.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+    ${(sec.points || []).length ? `<ul class="points ${cls}">${sec.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}`;
+}
+
+function pageLearn(slug) {
+  if (slug) {
+    const g = D.guides.find((x) => x.slug === slug);
+    if (!g) return notFound();
+    return `<section class="hero"><div class="wrap"><p class="kicker">${esc(g.category)} · ${g.readMinutes} minute read</p><h1>${esc(g.title)}</h1><p class="lede">${esc(g.summary)}</p></div></section>
+    <section class="block"><div class="wrap prose">
+      <p><a href="#/learn">&larr; All guides</a></p>
+      ${g.sections.map(guideBlock).join('')}
+      <h2 class="sec" style="margin-top:28px">Sources</h2>
+      <p>${g.sources.map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>
+      <p class="note">The Tulsa City Charter and Oklahoma statutes set the exact powers of the council and the mayor. Where a guide and the charter text differ, the charter controls.</p>
+    </div></section>`;
+  }
+  return `<section class="hero"><div class="wrap"><p class="kicker">Learn</p><h1>How Tulsa city government works</h1><p class="lede">Short guides to what a councilor can and can't do, how to reach one, and how an item becomes city policy.</p></div></section>
+  <section class="block"><div class="wrap"><div class="grid">${D.guides.map((g) => `<a class="card" href="#/learn/${g.slug}">
+    <p class="kicker" style="margin:0 0 6px">${esc(g.category)} · ${g.readMinutes} min</p>
+    <h3 style="margin:0 0 8px;font-size:18px">${esc(g.title)}</h3>
+    <p style="margin:0;color:var(--muted);font-size:14.5px">${esc(g.summary)}</p></a>`).join('')}</div></div></section>`;
+}
+
+// Corrections and contact go through Google Forms. Their links live in data/site.json.
+function pageForm(kind) {
+  const url = kind === 'submit' ? D.site?.submit_form_url : D.site?.contact_form_url;
+  if (!url) return notFound();
+  const copy = kind === 'submit'
+    ? ['Submit a record', 'Send a correction, a campaign promise, a vote, a funding record or a meeting, with a link to the source that supports it. Every submission is checked against its source before anything changes on the site.']
+    : ['Contact', 'Questions, press requests and accessibility problems. Corrections to a record are best sent through the submission form so the source travels with them.'];
+  return `<section class="hero"><div class="wrap"><p class="kicker">Civic Ledger Tulsa</p><h1>${copy[0]}</h1><p class="lede">${copy[1]}</p></div></section>
+  <section class="block"><div class="wrap prose"><p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the form</a></p>
+  <p class="note">The form opens in Google Forms. No account is needed to send it.</p></div></section>`;
+}
+function showFormLinks() {
+  const nav = document.getElementById('nav');
+  if (D.site?.submit_form_url && !nav.querySelector('[href="#/submit"]')) nav.insertAdjacentHTML('beforeend', '<a href="#/submit">Submit</a>');
+  if (D.site?.contact_form_url && !nav.querySelector('[href="#/contact"]')) nav.insertAdjacentHTML('beforeend', '<a href="#/contact">Contact</a>');
+}
+
 const notFound = () => `<section class="block"><div class="wrap"><h1>Page not found</h1><p><a href="#/">Back to the tracker</a></p></div></section>`;
 
 // ---------- router ----------
@@ -268,9 +313,9 @@ function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [p, a, b] = parts;
   const html = !p ? pageHome() : p === 'directory' ? pageDirectory() : p === 'official' ? pageOfficial(a, b) : p === 'record' ? pageRecord()
-    : p === 'meetings' ? pageMeetings() : p === 'oversight' ? pageOversight() : p === 'about' ? pageAbout() : notFound();
+    : p === 'meetings' ? pageMeetings() : p === 'oversight' ? pageOversight() : p === 'about' ? pageAbout() : p === 'learn' ? pageLearn(a) : p === 'submit' || p === 'contact' ? pageForm(p) : notFound();
   app.innerHTML = html;
-  document.querySelectorAll('nav#nav a').forEach((n) => n.classList.toggle('on', n.getAttribute('href') === '#/' + (p || '') || (p === 'official' && n.getAttribute('href') === '#/directory')));
+  document.querySelectorAll('nav#nav a').forEach((n) => n.classList.toggle('on', n.getAttribute('href') === '#/' + (p || '') || (p === 'official' && n.getAttribute('href') === '#/directory') || (p === 'learn' && n.getAttribute('href') === '#/learn')));
   const o = p === 'official' && officialById(a);
   document.title = o ? `${o.full_name} | Civic Ledger Tulsa` : 'Civic Ledger Tulsa';
   document.getElementById('nav').classList.remove('open');
@@ -278,7 +323,12 @@ function route() {
 }
 function toggleNav(btn) { const n = document.getElementById('nav'); n.classList.toggle('open'); btn.setAttribute('aria-expanded', n.classList.contains('open')); }
 
-Promise.all(['officials', 'promises', 'actions', 'meetings', 'committees', 'oversight'].map((k) =>
-  fetch(`data/${k}.json`, { cache: 'no-cache' }).then((r) => r.json()).then((j) => { D[k] = j; })))
-  .then(() => { window.addEventListener('hashchange', route); route(); })
+// Meetings and the sync status are read straight from the repository, so the daily sync shows up
+// without waiting for the site to rebuild. The copy deployed with the site is the fallback.
+const LIVE = 'https://raw.githubusercontent.com/michelleburdex/CivicLedger/main/data/';
+const getJson = (k, live) => (live ? fetch(LIVE + k + '.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r; return r.json(); }) : Promise.reject())
+  .catch(() => fetch(`data/${k}.json`, { cache: 'no-cache' }).then((r) => r.json()));
+Promise.all([['officials'], ['promises'], ['actions'], ['meetings', 1], ['committees'], ['oversight'], ['guides'], ['sync_status', 1], ['site']].map(([k, live]) =>
+  getJson(k, live).then((j) => { D[k] = j; }).catch(() => { D[k] = k === 'sync_status' ? null : []; })))
+  .then(() => { showFormLinks(); window.addEventListener('hashchange', route); route(); })
   .catch(() => { app.innerHTML = '<p class="wrap loading">The record could not be loaded. Please refresh the page.</p>'; });
