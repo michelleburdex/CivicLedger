@@ -1,0 +1,37 @@
+name: Sync council meetings
+
+# Every morning at about 6 AM Tulsa time (11:00 UTC in summer, 12:00 UTC in winter; this runs at 11:30 UTC).
+on:
+  schedule:
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-meetings
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the City agenda feed and recording archive
+        run: python3 scripts/sync_meetings.py
+      - name: Save any changes
+        run: |
+          if git diff --quiet -- data/meetings.json; then
+            echo "No meeting changes today."
+            exit 0
+          fi
+          git config user.name "civic-ledger-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/meetings.json data/sync_status.json
+          git commit -m "Daily meeting sync"
+          git push
